@@ -1,14 +1,26 @@
+# Beide images worden hier op de server gebouwd: docker compose up -d --build
+name: imposter-game
+
 services:
   web:
-    image: ghcr.io/pegano/imposter-game-web:latest
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    image: imposter-game-web:lokaal
     ports:
-      - "3010:80"
+      - "127.0.0.1:3010:80"   # alleen bereikbaar via nginx
     depends_on:
       - server
     restart: unless-stopped
+    mem_limit: 128m
+    security_opt:
+      - no-new-privileges:true
 
   server:
-    image: ghcr.io/pegano/imposter-game-server:latest
+    build:
+      context: .
+      dockerfile: apps/server/Dockerfile
+    image: imposter-game-server:lokaal
     environment:
       - DATABASE_URL=file:/data/imposter.db
       - NODE_ENV=production
@@ -16,6 +28,11 @@ services:
     volumes:
       - db_data:/data
     restart: unless-stopped
+    mem_limit: 512m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
 
 volumes:
   db_data:
