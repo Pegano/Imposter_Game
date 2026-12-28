@@ -22,6 +22,7 @@ RUN npm run build
 
 # ─── Stage 2: Serve with nginx ─────────────────────────────────────────────────
 FROM nginx:alpine
+RUN apk upgrade --no-cache
 
 COPY --from=builder /app/apps/web/dist /usr/share/nginx/html
 COPY apps/web/nginx.conf /etc/nginx/conf.d/default.conf

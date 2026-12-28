@@ -3,7 +3,7 @@
 FROM node:24-alpine
 
 # Prisma vereist OpenSSL op Alpine Linux
-RUN apk add --no-cache openssl
+RUN apk upgrade --no-cache && apk add --no-cache openssl
 
 WORKDIR /app
 
@@ -23,6 +23,10 @@ COPY apps/server/ ./apps/server/
 # Generate Prisma client
 WORKDIR /app/apps/server
 RUN npx prisma generate
+
+# npm is na het bouwen niet meer nodig en bevat eigen, soms lekke pakketten
+RUN rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx
+ENV PATH=/app/node_modules/.bin:$PATH
 
 EXPOSE 3001
 
