@@ -103,7 +103,6 @@ export const extraWords3 = [
   { categoryId: 'cat-objects', word: 'Kussen',          hintEasy: 'Zacht',         hintMedium: 'Slapen',         hintHard: 'Hoofd' },
   { categoryId: 'cat-objects', word: 'Deken',           hintEasy: 'Warm',          hintMedium: 'Slapen',         hintHard: 'Geborgenheid' },
   { categoryId: 'cat-objects', word: 'Lamp',            hintEasy: 'Licht',         hintMedium: 'Schakelaar',     hintHard: 'Idee' },
-  { categoryId: 'cat-objects', word: 'Klokken',         hintEasy: 'Tijd',          hintMedium: 'Tikken',         hintHard: 'Kerkklok' },
   { categoryId: 'cat-objects', word: 'Piramide',        hintEasy: 'Driehoek',      hintMedium: 'Oud',            hintHard: 'Punt' },
   { categoryId: 'cat-objects', word: 'Trampoline',      hintEasy: 'Stuiteren',     hintMedium: 'Veren',          hintHard: 'Hoogte' },
   { categoryId: 'cat-objects', word: 'Skateboard',      hintEasy: 'Rijden',        hintMedium: 'Tricks',         hintHard: 'Wielen' },

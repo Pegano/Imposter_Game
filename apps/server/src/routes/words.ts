@@ -1,5 +1,6 @@
 import { Router } from 'express'
 import { prisma } from '../db/client.js'
+import { pickWord } from '../db/pick-word.js'
 
 export const wordsRouter = Router()
 
@@ -26,22 +27,13 @@ wordsRouter.get('/random', async (req, res) => {
   try {
     const { categoryId } = req.query
 
-    const count = await prisma.word.count({
-      where: categoryId ? { categoryId: String(categoryId) } : undefined,
-    })
+    const word = await pickWord(categoryId ? String(categoryId) : null)
 
-    if (count === 0) {
+    if (!word) {
       return res.status(404).json({ success: false, error: 'No words found' })
     }
 
-    const skip = Math.floor(Math.random() * count)
-
-    const word = await prisma.word.findFirst({
-      where: categoryId ? { categoryId: String(categoryId) } : undefined,
-      skip,
-      include: { category: true },
-    })
-
+    res.set('Cache-Control', 'no-store')
     res.json({ success: true, data: word })
   } catch (error) {
     console.error('Error fetching random word:', error)

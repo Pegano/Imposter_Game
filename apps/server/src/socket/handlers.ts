@@ -8,6 +8,7 @@ import type {
 } from '@imposter-game/shared'
 import { generateGameCode, getHintForDifficulty } from '@imposter-game/shared'
 import { prisma } from '../db/client.js'
+import { pickWord } from '../db/pick-word.js'
 
 async function saveGameResult(session: GameSession) {
   try {
@@ -254,26 +255,10 @@ export function setupSocketHandlers(
       }
 
       try {
-        // Get random word from database
-        const whereClause = session.settings.categoryId
-          ? { categoryId: session.settings.categoryId }
-          : {}
-
-        const wordCount = await prisma.word.count({ where: whereClause })
-
-        if (wordCount === 0) {
-          socket.emit('error', 'Geen woorden gevonden')
-          return
-        }
-
-        const skip = Math.floor(Math.random() * wordCount)
-        const word = await prisma.word.findFirst({
-          where: whereClause,
-          skip,
-        })
+        const word = await pickWord(session.settings.categoryId)
 
         if (!word) {
-          socket.emit('error', 'Geen woord gevonden')
+          socket.emit('error', 'Geen woorden gevonden')
           return
         }
 
@@ -334,16 +319,8 @@ export function setupSocketHandlers(
       if (!host?.isHost) return
 
       try {
-        const whereClause = session.settings.categoryId
-          ? { categoryId: session.settings.categoryId }
-          : {}
-
-        const wordCount = await prisma.word.count({ where: whereClause })
-        if (wordCount === 0) { socket.emit('error', 'Geen woorden gevonden'); return }
-
-        const skip = Math.floor(Math.random() * wordCount)
-        const word = await prisma.word.findFirst({ where: whereClause, skip })
-        if (!word) { socket.emit('error', 'Geen woord gevonden'); return }
+        const word = await pickWord(session.settings.categoryId)
+        if (!word) { socket.emit('error', 'Geen woorden gevonden'); return }
 
         const maxImposters = Math.floor((session.players.length - 1) / 2)
         const imposterCount = Math.min(Math.max(1, session.settings.imposterCount ?? 1), maxImposters)

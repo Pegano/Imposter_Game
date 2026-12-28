@@ -178,7 +178,6 @@ export const extraWords4 = [
   { categoryId: 'cat-nature', word: 'Horizon',          hintEasy: 'Ver',           hintMedium: 'Lijn',           hintHard: 'Bereikbaar?' },
   { categoryId: 'cat-nature', word: 'Zonsverduistering', hintEasy: 'Donker',      hintMedium: 'Maan',           hintHard: 'Kortstondig' },
   { categoryId: 'cat-nature', word: 'Maansverduistering', hintEasy: 'Schaduw',    hintMedium: 'Aarde',          hintHard: 'Bloedrood' },
-  { categoryId: 'cat-nature', word: 'Komeetenstaart',   hintEasy: 'Staart',        hintMedium: 'Ruimte',         hintHard: 'Ijs' },
   { categoryId: 'cat-nature', word: 'Sterrenregen',     hintEasy: 'Vallen',        hintMedium: 'Nacht',          hintHard: 'Wens' },
   { categoryId: 'cat-nature', word: 'Nevel',            hintEasy: 'Ruimte',        hintMedium: 'Wolken',         hintHard: 'Geboortegrond' },
   { categoryId: 'cat-nature', word: 'Zeekust',          hintEasy: 'Strand',        hintMedium: 'Golven',         hintHard: 'Grenslijn' },

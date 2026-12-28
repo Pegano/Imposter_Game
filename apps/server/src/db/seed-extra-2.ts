@@ -201,7 +201,6 @@ export const extraWords2 = [
   { categoryId: 'cat-sports', word: 'Speedklimmen',     hintEasy: 'Muur',          hintMedium: 'Snel',           hintHard: 'Touw' },
   { categoryId: 'cat-sports', word: 'Longboarden',      hintEasy: 'Lang',          hintMedium: 'Rijden',         hintHard: 'Afdalen' },
   { categoryId: 'cat-sports', word: 'Kajakken',         hintEasy: 'Peddel',        hintMedium: 'Smal',           hintHard: 'Rollen' },
-  { categoryId: 'cat-sports', word: 'Triatlon',         hintEasy: 'Drie',          hintMedium: 'Zwemmen',        hintHard: 'Uithouding' },
   { categoryId: 'cat-sports', word: 'Freerunning',      hintEasy: 'Stad',          hintMedium: 'Springen',       hintHard: 'Stroom' },
   { categoryId: 'cat-sports', word: 'Snowkiten',        hintEasy: 'Vlieger',       hintMedium: 'Sneeuw',         hintHard: 'Wind' },
   { categoryId: 'cat-sports', word: 'Wakesurf',         hintEasy: 'Golf',          hintMedium: 'Boot',           hintHard: 'Slipstream' },

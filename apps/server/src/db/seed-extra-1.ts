@@ -219,7 +219,7 @@ export const extraWords1 = [
   { categoryId: 'cat-food', word: 'Sojasaus',          hintEasy: 'Donker',        hintMedium: 'Soja',          hintHard: 'Umami' },
   { categoryId: 'cat-food', word: 'Sriracha',          hintEasy: 'Rood',          hintMedium: 'Scherp',        hintHard: 'Haan' },
   { categoryId: 'cat-food', word: 'Tabasco',           hintEasy: 'Flesje',        hintMedium: 'Heet',          hintHard: 'Druppel' },
-  { categoryId: 'cat-food', word: 'Pesто',             hintEasy: 'Groen',         hintMedium: 'Basilicum',     hintHard: 'Stampen' },
+  { categoryId: 'cat-food', word: 'Pesto',             hintEasy: 'Groen',         hintMedium: 'Basilicum',     hintHard: 'Stampen' },
   { categoryId: 'cat-food', word: 'Smoothie',          hintEasy: 'Drinken',       hintMedium: 'Blender',       hintHard: 'Gezond' },
   { categoryId: 'cat-food', word: 'Milkshake',         hintEasy: 'Rietje',        hintMedium: 'Ijs',           hintHard: 'Dik' },
   { categoryId: 'cat-food', word: 'Limonade',          hintEasy: 'Zuur',          hintMedium: 'Citroen',       hintHard: 'Zomer' },

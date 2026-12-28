@@ -1,5 +1,7 @@
 import { PrismaClient } from '@prisma/client'
 import { allExtraWords } from './seed-extra-all'
+import { hintUpdates } from './hint-updates'
+import { newCategories, words202612 } from './seed-2026-12'
 
 const prisma = new PrismaClient()
 
@@ -17,6 +19,10 @@ async function main() {
     prisma.category.upsert({ where: { id: 'cat-music' }, update: {}, create: { id: 'cat-music', name: 'Muziek', icon: '🎵', isDefault: true } }),
     prisma.category.upsert({ where: { id: 'cat-nature' }, update: {}, create: { id: 'cat-nature', name: 'Natuur', icon: '🌿', isDefault: true } }),
   ])
+
+  for (const c of newCategories) {
+    await prisma.category.upsert({ where: { id: c.id }, update: {}, create: { ...c, isDefault: true } })
+  }
 
   console.log('✅ Categories created')
 
@@ -76,7 +82,6 @@ async function main() {
     { categoryId: 'cat-animals', word: 'Kreeft',     hintEasy: 'Scharen',     hintMedium: 'Zee',          hintHard: 'Rood' },
     { categoryId: 'cat-animals', word: 'Kikker',     hintEasy: 'Kwaken',      hintMedium: 'Vijver',       hintHard: 'Sprong' },
     { categoryId: 'cat-animals', word: 'Libel',      hintEasy: 'Vleugels',    hintMedium: 'Water',        hintHard: 'Helikopter' },
-    { categoryId: 'cat-animals', word: 'Gibbel',     hintEasy: 'Vin',         hintMedium: 'Rivier',       hintHard: 'Stilte' },
     { categoryId: 'cat-animals', word: 'Neusaap',    hintEasy: 'Neus',        hintMedium: 'Borneo',       hintHard: 'Rood' },
 
     // ─── ETEN & DRINKEN (55) ────────────────────────────────────
@@ -340,7 +345,6 @@ async function main() {
     { categoryId: 'cat-jobs', word: 'Ingenieur',    hintEasy: 'Bouwen',      hintMedium: 'Ontwerp',      hintHard: 'Berekening' },
     { categoryId: 'cat-jobs', word: 'Programmeur',  hintEasy: 'Computer',    hintMedium: 'Code',         hintHard: 'Bug' },
     { categoryId: 'cat-jobs', word: 'Dirigent',     hintEasy: 'Orkest',      hintMedium: 'Stokje',       hintHard: 'Maat' },
-    { categoryId: 'cat-jobs', word: 'Bibliotheekmedewerker2', hintEasy: 'Boeken', hintMedium: 'Uitlenen', hintHard: 'Stilte' },
     { categoryId: 'cat-jobs', word: 'Kassamedewerkster', hintEasy: 'Betalen', hintMedium: 'Supermarkt',  hintHard: 'Scan' },
     { categoryId: 'cat-jobs', word: 'Beveiliger',   hintEasy: 'Bewaken',     hintMedium: 'Uniform',      hintHard: 'Camera' },
     { categoryId: 'cat-jobs', word: 'Choreograaf',  hintEasy: 'Dans',        hintMedium: 'Beweging',     hintHard: 'Ritme' },
@@ -426,7 +430,6 @@ async function main() {
     { categoryId: 'cat-nature', word: 'Savanne',     hintEasy: 'Gras',        hintMedium: 'Afrika',       hintHard: 'Droog' },
     { categoryId: 'cat-nature', word: 'Koraalrif',   hintEasy: 'Koraal',      hintMedium: 'Zee',          hintHard: 'Kleur' },
     { categoryId: 'cat-nature', word: 'Moeras',      hintEasy: 'Nat',         hintMedium: 'Kikkers',      hintHard: 'Mist' },
-    { categoryId: 'cat-nature', word: 'Tundra',      hintEasy: 'Ijs',         hintMedium: 'Koud',         hintHard: 'Permafrost' },
     { categoryId: 'cat-nature', word: 'Regenwoud',   hintEasy: 'Regen',       hintMedium: 'Amazone',      hintHard: 'Longenen' },
     { categoryId: 'cat-nature', word: 'Eiland',      hintEasy: 'Zee',         hintMedium: 'Afgezonderd',  hintHard: 'Paradijs' },
     { categoryId: 'cat-nature', word: 'Mist',        hintEasy: 'Grijs',       hintMedium: 'Nat',          hintHard: 'Zicht' },
@@ -442,23 +445,51 @@ async function main() {
     { categoryId: 'cat-nature', word: 'Vloed',       hintEasy: 'Water',       hintMedium: 'Rivier',       hintHard: 'Ramp' },
     { categoryId: 'cat-nature', word: 'Droogte',     hintEasy: 'Droog',       hintMedium: 'Afrika',       hintHard: 'Honger' },
     { categoryId: 'cat-nature', word: 'Ecosysteem',  hintEasy: 'Natuur',      hintMedium: 'Keten',        hintHard: 'Balans' },
-    { categoryId: 'cat-nature', word: 'Luchtspiegeling', hintEasy: 'Woestijn', hintMedium: 'Water',      hintHard: 'Illlusie' },
+    { categoryId: 'cat-nature', word: 'Luchtspiegeling', hintEasy: 'Woestijn', hintMedium: 'Water',      hintHard: 'Illusie' },
   ]
 
   // Upsert all words
-  const allWords = [...words, ...allExtraWords]
+  const wordId = (w: { categoryId: string; word: string }) =>
+    `${w.categoryId}-${w.word.toLowerCase().replace(/[^a-z0-9]/g, '-')}`
+  const newEasyHint = new Map(hintUpdates.map((h) => [wordId(h), h.hintEasy]))
+
+  const allWords = [...words, ...allExtraWords, ...words202612]
   let count = 0
   for (const w of allWords) {
-    const id = `${w.categoryId}-${w.word.toLowerCase().replace(/[^a-z0-9]/g, '-')}`
+    const id = wordId(w)
+    const hintEasy = newEasyHint.get(id) ?? w.hintEasy
     await prisma.word.upsert({
       where: { id },
       update: {},
-      create: { id, ...w },
+      create: { id, ...w, hintEasy },
     })
+    // Alleen vervangen als de oude standaardhint er nog staat, zodat eigen aanpassingen blijven
+    if (hintEasy !== w.hintEasy) {
+      await prisma.word.updateMany({ where: { id, hintEasy: w.hintEasy }, data: { hintEasy } })
+    }
     count++
   }
 
-  console.log(`✅ Created/updated ${count} words across 8 categories`)
+  // Foute of dubbele woorden uit de eerste versie
+  await prisma.word.deleteMany({
+    where: {
+      id: {
+        in: [
+          'cat-animals-gibbel', 'cat-jobs-bibliotheekmedewerker2', 'cat-nature-tundra',
+          'cat-nature-komeetenstaart', 'cat-objects-klokken', 'cat-sports-triatlon', 'cat-food-pes--',
+        ],
+      },
+    },
+  })
+  await prisma.word.updateMany({ where: { hintHard: 'Illlusie' }, data: { hintHard: 'Illusie' } })
+
+  // De eerste woordenset is al lang gespeeld: nieuwe woorden krijgen zo voorrang
+  await prisma.word.updateMany({
+    where: { lastPlayedAt: null, createdAt: { lt: new Date('2026-12-28') } },
+    data: { lastPlayedAt: new Date('2026-02-23') },
+  })
+
+  console.log(`✅ Created/updated ${count} words across ${8 + newCategories.length} categories`)
   console.log('🎉 Seeding complete!')
 }
 
