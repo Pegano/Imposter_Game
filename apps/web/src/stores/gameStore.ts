@@ -12,9 +12,6 @@ interface GameStore {
   myPlayerId: string | null
   myRole: { isImposter: boolean; content: string } | null
 
-  // Timer state
-  timerRemaining: number
-
   // Multi-device mode
   isMultiDevice: boolean
 
@@ -27,7 +24,6 @@ interface GameStore {
   setMyRole: (role: { isImposter: boolean; content: string }) => void
   markPlayerViewed: (playerId: string) => void
   setCurrentWord: (word: Word) => void
-  setTimerRemaining: (seconds: number) => void
   assignRoles: (word: Word) => void
   resetGame: () => void
   nextRound: () => void
@@ -44,8 +40,6 @@ interface GameStore {
 const DEFAULT_SETTINGS: GameSettings = {
   categoryId: undefined,
   difficulty: 1,
-  timerEnabled: true,
-  timerSeconds: 120,
   imposterCount: 1,
 }
 
@@ -58,7 +52,6 @@ export const useGameStore = create<GameStore>((set, get) => ({
   currentWord: null,
   myPlayerId: null,
   myRole: null,
-  timerRemaining: 0,
   isMultiDevice: false,
 
   // Actions
@@ -72,7 +65,6 @@ export const useGameStore = create<GameStore>((set, get) => ({
         state: 'lobby',
         settings: DEFAULT_SETTINGS,
         players: [],
-        timerPaused: false,
         createdAt: new Date(),
       },
       gameState: 'lobby',
@@ -115,8 +107,6 @@ export const useGameStore = create<GameStore>((set, get) => ({
 
   setCurrentWord: (word) => set({ currentWord: word }),
 
-  setTimerRemaining: (seconds) => set({ timerRemaining: seconds }),
-
   assignRoles: (word) => {
     const { players, settings } = get()
     if (players.length < 3) return
@@ -153,7 +143,6 @@ export const useGameStore = create<GameStore>((set, get) => ({
       players: [],
       currentWord: null,
       myRole: null,
-      timerRemaining: 0,
     })
   },
 
@@ -162,7 +151,6 @@ export const useGameStore = create<GameStore>((set, get) => ({
       gameState: 'setup',
       currentWord: null,
       myRole: null,
-      timerRemaining: s.settings.timerSeconds,
       players: s.players.map((p) => ({
         ...p,
         isImposter: false,

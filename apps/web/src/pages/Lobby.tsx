@@ -161,21 +161,6 @@ export function Lobby() {
           <span className="font-medium">{DIFFICULTY_LABEL[settings.difficulty]}</span>
           <span className="text-xs">{difficultyOpen ? '▲' : '▼'}</span>
         </button>
-
-        {/* Timer toggle */}
-        <div className="bg-slate-800 rounded-xl px-3 flex items-center gap-2 shrink-0">
-          <span className="text-base">⏱️</span>
-          <button
-            onClick={() => handleUpdateSettings({ timerEnabled: !settings.timerEnabled })}
-            className={`relative w-11 h-6 rounded-full transition-colors
-              ${settings.timerEnabled ? 'bg-primary-500' : 'bg-slate-600'}`}
-          >
-            <div
-              className={`absolute top-0.5 w-5 h-5 bg-white rounded-full transition-transform
-                ${settings.timerEnabled ? 'translate-x-5' : 'translate-x-0.5'}`}
-            />
-          </button>
-        </div>
       </div>
 
       {categoryOpen && (

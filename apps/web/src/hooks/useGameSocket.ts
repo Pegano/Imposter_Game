@@ -63,10 +63,6 @@ export function useGameSocket() {
       useGameStore.getState().markPlayerViewed(playerId)
     })
 
-    socket.on('timer_update', (remaining) => {
-      useGameStore.getState().setTimerRemaining(remaining)
-    })
-
     socket.on('game_revealed', ({ word, hint }) => {
       const store = useGameStore.getState()
       if (!store.currentWord) {
@@ -118,7 +114,6 @@ export function useGameSocket() {
       socket.off('your_player')
       socket.off('your_role')
       socket.off('player_viewed')
-      socket.off('timer_update')
       socket.off('game_revealed')
       socket.off('error')
       socket.off('connect', handleConnect)

@@ -78,8 +78,6 @@ export interface GamePlayer {
 export interface GameSettings {
   categoryId?: string // null = all categories
   difficulty: Difficulty
-  timerEnabled: boolean
-  timerSeconds: number
   imposterCount: number // min 1
 }
 
@@ -93,8 +91,6 @@ export interface GameSession {
   word?: Word
   settings: GameSettings
   players: GamePlayer[]
-  timerStartedAt?: Date
-  timerPaused: boolean
   starterId?: string
   roundsPlayed?: number
   createdAt: Date
@@ -117,7 +113,6 @@ export interface ClientToServerEvents {
   skip_word: () => void
   mark_viewed: () => void
   start_discussion: () => void
-  toggle_timer_pause: () => void
   reveal: () => void
   next_round: () => void
   end_game: () => void
@@ -133,7 +128,6 @@ export interface ServerToClientEvents {
   player_viewed: (playerId: string) => void
   your_role: (data: { isImposter: boolean; content: string }) => void
   your_player: (player: GamePlayer) => void
-  timer_update: (remainingSeconds: number) => void
   game_revealed: (data: { word: string; imposters: GamePlayer[]; hint: string }) => void
   error: (message: string) => void
   connection_status: (connected: boolean) => void

@@ -56,13 +56,11 @@ De imposter ziet een **hint** (vaag, afhankelijk van de moeilijkheidsgraad) in p
 
 - Iedereen beschrijft het woord om beurten **zonder het te noemen**.
 - De imposter probeert mee te doen zonder zijn onwetendheid te verraden.
-- Er loopt een timer (standaard 2 minuten).
 
 **Multi-device controls (alleen host):**
-- ⏸️ Pauze / ▶️ Verder — timer pauzeren
 - 🎭 Onthul Imposter — ronde beëindigen
 
-**Single-device:** iedereen kan de timer pauzeren en de reveal starten.
+**Single-device:** iedereen kan de reveal starten.
 
 ### 3. Onthulling (Reveal)
 
@@ -82,7 +80,6 @@ De imposter ziet een **hint** (vaag, afhankelijk van de moeilijkheidsgraad) in p
 |-----------|--------|
 | **Categorie** | Filter woorden op thema (bijv. Dieren, Sport) |
 | **Moeilijkheid** | Bepaalt hoe vaag de hint voor de imposter is |
-| **Timer** | Discussietimer aan/uit + duur (1–5 min) |
 
 **Moeilijkheidsgraden:**
 - 😊 Makkelijk — hint is redelijk specifiek

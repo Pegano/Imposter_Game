@@ -189,43 +189,6 @@ export function GameSetup() {
               })()}
             </div>
           </div>
-
-          {/* Timer Toggle */}
-          <div>
-            <label className="block text-slate-400 text-sm mb-2">Timer</label>
-            <div className="bg-slate-800 rounded-xl p-4">
-              <div className="flex items-center justify-between mb-4">
-                <span className="text-white">Timer inschakelen</span>
-                <button
-                  onClick={() => handleUpdateSettings({ timerEnabled: !settings.timerEnabled })}
-                  className={`w-14 h-8 rounded-full transition-colors
-                    ${settings.timerEnabled ? 'bg-primary-500' : 'bg-slate-600'}`}
-                >
-                  <div
-                    className={`w-6 h-6 bg-white rounded-full transition-transform
-                      ${settings.timerEnabled ? 'translate-x-7' : 'translate-x-1'}`}
-                  />
-                </button>
-              </div>
-
-              {settings.timerEnabled && (
-                <div>
-                  <input
-                    type="range"
-                    min={60}
-                    max={300}
-                    step={30}
-                    value={settings.timerSeconds}
-                    onChange={(e) => handleUpdateSettings({ timerSeconds: Number(e.target.value) })}
-                    className="w-full"
-                  />
-                  <p className="text-center text-white mt-2">
-                    {Math.floor(settings.timerSeconds / 60)}:{String(settings.timerSeconds % 60).padStart(2, '0')} minuten
-                  </p>
-                </div>
-              )}
-            </div>
-          </div>
         </div>
       )}
 

@@ -77,7 +77,6 @@ imposter-game/
 - [x] Categorieën en woorden beheren
 - [x] Spelersgroepen opslaan
 - [x] 3 moeilijkheidsniveaus
-- [x] Optionele timer
 - [x] PWA (installeerbaar)
 
 ### Toekomst

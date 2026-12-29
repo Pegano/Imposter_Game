@@ -81,12 +81,9 @@ export function setupSocketHandlers(
         state: 'lobby',
         settings: {
           difficulty: 1,
-          timerEnabled: true,
-          timerSeconds: 120,
           imposterCount: 1,
         },
         players: [hostPlayer],
-        timerPaused: false,
         createdAt: new Date(),
       }
 
@@ -380,27 +377,8 @@ export function setupSocketHandlers(
       if (!session) return
 
       session.state = 'discussion'
-      session.timerStartedAt = new Date()
-      session.timerPaused = false
       session.starterId = session.players[Math.floor(Math.random() * session.players.length)].id
 
-      io.to(gameInfo.gameCode).emit('game_state', session)
-
-      // Start timer countdown
-      if (session.settings.timerEnabled) {
-        startTimer(gameInfo.gameCode, session.settings.timerSeconds, io)
-      }
-    })
-
-    // Toggle timer pause
-    socket.on('toggle_timer_pause', () => {
-      const gameInfo = socketToGame.get(socket.id)
-      if (!gameInfo) return
-
-      const session = gameSessions.get(gameInfo.gameCode)
-      if (!session) return
-
-      session.timerPaused = !session.timerPaused
       io.to(gameInfo.gameCode).emit('game_state', session)
     })
 
@@ -526,36 +504,4 @@ export function setupSocketHandlers(
 
     socketToGame.delete(socket.id)
   }
-}
-
-// Timer management
-const activeTimers = new Map<string, NodeJS.Timeout>()
-
-function startTimer(
-  gameCode: string,
-  seconds: number,
-  io: Server<ClientToServerEvents, ServerToClientEvents>
-) {
-  // Clear existing timer
-  const existing = activeTimers.get(gameCode)
-  if (existing) clearInterval(existing)
-
-  let remaining = seconds
-
-  const timer = setInterval(() => {
-    const session = gameSessions.get(gameCode)
-    if (!session || session.state !== 'discussion' || session.timerPaused) {
-      return
-    }
-
-    remaining--
-    io.to(gameCode).emit('timer_update', remaining)
-
-    if (remaining <= 0) {
-      clearInterval(timer)
-      activeTimers.delete(gameCode)
-    }
-  }, 1000)
-
-  activeTimers.set(gameCode, timer)
 }

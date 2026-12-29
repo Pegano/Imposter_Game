@@ -46,7 +46,6 @@ Imposter Game is een lokaal multiplayer party game vergelijkbaar met hidden role
 | Categorie | Optioneel filter, anders random uit alle woorden |
 | Moeilijkheid | 3 niveaus (beïnvloedt hoe vaag de hint is) |
 | Stemmen | Mondeling, niet in-app |
-| Timer | Optioneel, aan/uit te zetten |
 | Groepen | Spelersgroepen opslaan voor hergebruik |
 
 ---
@@ -57,7 +56,7 @@ Imposter Game is een lokaal multiplayer party game vergelijkbaar met hidden role
 Lobby → Player Setup → [Load Group OR Enter Names] → Save Group?
     → Category Selection (optional) → Difficulty Selection → Start Round
     → Role Assignment (hidden) → Pass Device: Each Player Views Hint
-    → Discussion Phase (timer optional) → Host Triggers Reveal
+    → Discussion Phase → Host Triggers Reveal
     → Show Roles & Word → Next Round OR End Session
 ```
 
